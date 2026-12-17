@@ -1,0 +1,48 @@
+---
+title: 'React Server Components: O que mudou no Next.js 14'
+date: '2024-02-20'
+description: 'Entenda Server Components, Client Components e quando usar cada um no App Router.'
+tags: ['React', 'Next.js', 'Server Components']
+---
+
+## Server vs Client Components
+
+No **App Router** do Next.js 14, todo componente é **Server Component** por padrão.
+
+### Server Component (padrão)
+
+```tsx
+// app/page.tsx - Server Component
+async function getData() {
+  const res = await fetch('https://api.exemplo.com/data');
+  return res.json();
+}
+
+export default async function Page() {
+  const data = await getData(); // Fetch direto no componente!
+  return <div>{data.title}</div>;
+}
+```
+
+**Vantagens:** Zero bundle JS para o cliente, acesso direto a DB/API, SEO nativo.
+
+### Client Component
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+
+export default function Contador() {
+  const [count, setCount] = useState(0);
+  return <button onClick={() => setCount(count + 1)}>{count}</button>;
+}
+```
+
+**Use quando:** Precisar de interatividade (`useState`, `useEffect`, event listeners, browser APIs).
+
+## Regra prática
+
+> Comece com **Server Component**. Adicione `'use client'` **só quando precisar**.
+
+A maioria da UI pode ser server — formulários, listas, cards, páginas estáticas. Client Components ficam nas "ilhas de interatividade".

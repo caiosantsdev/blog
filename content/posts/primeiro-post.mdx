@@ -1,0 +1,38 @@
+---
+title: 'Primeiro Post: Por que TypeScript?'
+date: '2024-01-15'
+description: 'Entenda os benefícios do TypeScript para projetos modernos e como ele previne bugs em produção.'
+tags: ['TypeScript', 'JavaScript', 'Iniciante']
+---
+
+## Introdução
+
+TypeScript se tornou o padrão da indústria para aplicações JavaScript de grande escala. Mas **por que** vale a pena investir tempo aprendendo?
+
+## Benefícios principais
+
+### 1. Detecção de erros em tempo de compilação
+
+```typescript
+function soma(a: number, b: number) {
+  return a + b;
+}
+
+soma(1, '2'); // ❌ Erro: Argument of type 'string' is not assignable to 'number'
+```
+
+Erros que só apareceriam em runtime no JavaScript puro são pegos **antes de rodar o código**.
+
+### 2. Autocompletion e refactoring seguro
+
+Com tipos, seu editor sabe exatamente quais propriedades e métodos existem. Renomear uma função? O TypeScript te mostra **todos** os lugares que precisam mudar.
+
+### 3. Documentação viva
+
+Tipos servem como documentação que **nunca desatualiza**. Se o código compila, os tipos estão corretos.
+
+## Conclusão
+
+TypeScript não é "mais código" — é **menos bugs**. O investimento inicial paga-se rápido em tempo de debug reduzido.
+
+> "TypeScript is JavaScript with syntax for types." — Site oficial
