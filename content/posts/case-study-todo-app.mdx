@@ -1,0 +1,36 @@
+# Case Study: Todo App Full-Stack
+
+## Visão geral
+
+Aplicação completa de gerenciamento de tarefas com interface moderna, progresso visual e dados persistentes. Construída como portfólio para demonstrar habilidades full-stack: React, Next.js, Tailwind CSS, Fastify, Prisma e PostgreSQL.
+
+## O problema
+
+Precisava de um projeto que provasse que sei construir do front-end ao back-end, com banco de dados real, autenticação e deploy em produção. Um simples "todo app" de tutorial não é suficiente — precisava de algo que estivesse no ar e funcionando.
+
+## Minha abordagem
+
+1. **Front-end:** React 19 + Vite + Tailwind CSS v4. Design minimalista, responsivo, com barra de progresso e estado vazio atraente.
+2. **Back-end:** Fastify + TypeScript + Prisma ORM + PostgreSQL. API RESTful com autenticação, validação Zod e documentação Swagger.
+3. **Deploy:** Front-end na Vercel (Vite build), API na Vercel (serverless function), banco na Railway (PostgreSQL).
+4. **Integração:** Conectei o front-end à API via `fetch`. Quando a API estava protegida por CORS na Vercel, adicionei headers CORS diretamente no handler serverless para resolver.
+
+## Desafios técnicos
+
+**CORS no Vercel serverless:** O frontend (`todo-app-9w65.vercel.app`) não conseguia acessar a API (`api-caio-b612.vercel.app`) porque o navegador bloqueia requisições cross-origin sem headers `Access-Control-Allow-Origin`. Testei 5 abordagens diferentes antes de encontrar a que funciona: `vercel.json` + handler dedicado (`src/vercel-handler.ts`) com headers CORS definidos antes de qualquer processamento, incluindo resposta imediata para preflight `OPTIONS`.
+
+**Deploy serverless:** O Fastify não foi feito para serverless out-of-the-box. Criei um handler que inicializa o app uma vez e reusa a instância entre requisições (reduzindo cold start).
+
+## Resultado
+
+- ✅ Aplicação full-stack em produção
+- ✅ Front-end responsivo (testado em mobile)
+- ✅ API com CRUD completo e autenticação
+- ✅ Banco PostgreSQL na Railway
+- ✅ Deploy automático via GitHub → Vercel
+- ✅ Link ao vivo: https://todo-app-9w65.vercel.app
+- ✅ Repositório: https://github.com/caiosantsdev/todo-app
+
+## O que faria diferente
+
+Adicionaria testes de integração (end-to-end) cobrindo o fluxo completo: criar → listar → atualizar → deletar. Também adicionaria paginação na listagem de tarefas para lidar com grandes volumes de dados.

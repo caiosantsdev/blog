@@ -1,0 +1,96 @@
+---
+title: 'Construindo uma API REST com Fastify, Prisma e PostgreSQL'
+date: '2026-12-20'
+description: 'Guia prático para criar uma API REST completa com autenticação, CRUD de usuários e tarefas, documentação Swagger e deploy serverless na Vercel.'
+tags: ['Fastify', 'Prisma', 'PostgreSQL', 'TypeScript', 'API', 'Vercel']
+---
+
+## Por que Fastify?
+
+Fastify é um dos frameworks web mais rápidos para Node.js. Tem baixa sobrecarga, suporte nativo a TypeScript, validação com Zod e integração direta com Prisma ORM.
+
+## O que a API faz
+
+- CRUD completo de usuários (criar, listar, atualizar, deletar)
+- CRUD completo de tarefas (criar, listar, atualizar, deletar)
+- Autenticação de usuários
+- Relação usuário ↔ tarefas (foreign key)
+- Documentação automática com Swagger UI (`/docs`)
+- Endpoint de saúde (`/health`)
+- Deploy serverless na Vercel
+
+## Modelagem de dados (Prisma)
+
+```prisma
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  todos        Todo[]
+}
+
+model Todo {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  done        Boolean  @default(false)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+```
+
+## Estrutura do projeto
+
+```
+src/
+├── app.ts              # Fastify app + handler Vercel
+├── utils/
+│   ├── env.ts          # Variáveis de ambiente validadas
+│   └── prisma.ts       # Cliente Prisma singleton
+├── routes/
+│   └── todos.ts        # Rotas de tarefas
+├── plugins/
+│   ├── auth.ts         # Plugin de autenticação
+│   └── swagger.ts      # Configuração Swagger
+└── types/
+    └── fastify.ts      # Extensão de tipos Fastify
+```
+
+## Exemplo de rota (todos)
+
+```typescript
+api.post(
+  '/todos',
+  {
+    schema: {
+      body: CreateTodoSchema,
+      response: { 201: TodoSchema },
+    },
+  },
+  async (req, reply) => {
+    const todo = await prisma.todo.create({
+      data: { ...req.body, userId: req.user.sub },
+    });
+    return reply.code(201).send(toTodoResponse(todo));
+  }
+);
+```
+
+## Deploy na Vercel
+
+A API roda como função serverless. O entry point é `src/vercel-handler.ts`, que inicializa o app Fastify uma vez e reusa a instância entre requisições (cold start reduzido).
+
+Variáveis de ambiente necessárias na Vercel:
+- `DATABASE_URL` (do Railway ou outro PostgreSQL)
+- `NODE_ENV=production`
+
+## Link ao vivo
+
+https://api-caio-b612.vercel.app/health
+
+Repositório: https://github.com/caiosantsdev/api
