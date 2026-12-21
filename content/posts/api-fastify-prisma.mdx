@@ -86,6 +86,7 @@ api.post(
 A API roda como função serverless. O entry point é `src/vercel-handler.ts`, que inicializa o app Fastify uma vez e reusa a instância entre requisições (cold start reduzido).
 
 Variáveis de ambiente necessárias na Vercel:
+
 - `DATABASE_URL` (do Railway ou outro PostgreSQL)
 - `NODE_ENV=production`
 
